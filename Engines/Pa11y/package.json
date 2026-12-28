@@ -4,7 +4,7 @@
   "description": "Tester project for pa11y",
   "main": "index.js",
   "scripts": {
-    "test": "jest --detectOpenHandles"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --detectOpenHandles"
   },
   "jest": {
     "testTimeout": 15000
@@ -12,7 +12,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "jest": "^30.0.5",
-    "pa11y": "^9.1.1"
+    "jest": "^30.5.2",
+    "pa11y": "^10.0.0"
+  },
+  "engines": {
+    "node": ">=24.9.0"
   }
 }

@@ -4,14 +4,17 @@
   "description": "Example project using the ibm ace engine to test accessibility of pages",
   "main": "index.js",
   "scripts": {
-    "test": "jest"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "author": "mark steadman",
   "license": "ISC",
   "dependencies": {
-    "accessibility-checker": "^4.0.18",
-    "accessibility-checker-engine": "^47.0.",
-    "jest": "^30.0.5",
-    "playwright": "^1.54.1"
+    "accessibility-checker": "^4.0.36",
+    "accessibility-checker-engine": "^4.0.36",
+    "jest": "^30.5.2",
+    "playwright": "^1.66.1"
+  },
+  "engines": {
+    "node": ">=24.9.0"
   }
 }
