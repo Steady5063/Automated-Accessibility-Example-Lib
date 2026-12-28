@@ -13,13 +13,18 @@ One of the easiest and most effective ways in which developers can add quick acc
 
 It is a simple library of test cases that generically check your page content for accessibility issues. It allows for massive amounts of customization and the ability to seamlessly test your content for accessibility issues. 
 
-View file, <b>inaccesiblecomp.spec.js</b> for more examples and use cases
+Use Node.js 22.18+ on the 22.x line or 24.11+. From this directory, run `npm ci` and then `npm run test:component`.
+
+The two functionality tests should pass. The [accessibility test](tests/inaccessiblecomp.spec.js) intentionally fails until you fix the example component's accessibility issues.
 
 ```js
 
   test("Accessibility check",async () => {
    const {container} = render(<InaccessibleComp />);
-   const results = await axe.run(container)
+   const results = await axe.run(container, {
+     // Check contrast in a real browser because jsdom has no layout engine.
+     rules: { 'color-contrast': { enabled: false } },
+   });
    console.log(results.violations)
    expect(results.violations.length).toBe(0);
   });

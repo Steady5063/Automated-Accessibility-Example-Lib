@@ -1,9 +1,8 @@
 import React from 'react';
-import InaccessibleComp from '../inaccessibleComp';
-import {render, screen} from '@testing-library/react';
+import InaccessibleComp from '../inaccessiblecomp';
+import {render, screen, within} from '@testing-library/react';
 import '@testing-library/jest-dom'
 import * as axe from 'axe-core';
-import "babel-polyfill";
 
 /*
 * Example integration with axe-core that works within a set of tests on a simple component
@@ -12,15 +11,16 @@ import "babel-polyfill";
 
 describe('Inaccessible Component', () => {
 
-  test("Funtionality - Component has loaded", () => {
+  
+  test("Functionality - Component has loaded", () => {
     render(<InaccessibleComp />);
     expect(screen.getByRole("heading")).toHaveTextContent("Contact Us");
   });
 
   test("Functionality - List number", () => {
     render(<InaccessibleComp />);
-    expect(screen.getByTestId("footList")).not.toEqual(null);
-    expect(screen.getByTestId("footList").childElementCount).toBe(4);
+    const list = screen.getByTestId("footList");
+    expect(within(list).getAllByRole("listitem")).toHaveLength(4);
   });
 
   /*
@@ -29,7 +29,10 @@ describe('Inaccessible Component', () => {
 
   test("Accessibility check",async () => {
    const {container} = render(<InaccessibleComp />);
-   const results = await axe.run(container)
+   const results = await axe.run(container, {
+     // Check contrast in a real browser because jsdom has no layout engine.
+     rules: { 'color-contrast': { enabled: false } },
+   });
    console.log(results.violations)
    expect(results.violations.length).toBe(0);
   });
